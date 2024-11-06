@@ -1,0 +1,3 @@
+[submodule "cps-client"]
+	path = cps-client
+	url = https://github.com/anas-almograbi/cps-client.git
