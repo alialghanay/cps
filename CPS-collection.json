@@ -1,0 +1,258 @@
+{
+  "info": {
+    "_postman_id": "8adb07ab-1234-4db8-9876-abcdefabc123",
+    "name": "CPS Project Postman Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Obtain JWT Token (example)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"reception\",\n  \"password\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "token", ""]
+        }
+      }
+    },
+    {
+      "name": "List All Files",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/files/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "files", ""]
+        }
+      }
+    },
+    {
+      "name": "Create New File (Reception)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patient\": {\n    \"firstName\": \"Ali\",\n    \"lastName\": \"Alghanay\",\n    \"nationality\": 1,\n    \"city\": 2,\n    \"residence\": 2\n  },\n  \"clinicData\": {\n    \"histroy\": \"Mild fever.\",\n    \"doctor\": \"Dr. X\",\n    \"hivStatus\": false,\n    \"hbvStatus\": false,\n    \"hcvStatus\": false,\n    \"medicalFacility\": 3,\n    \"department\": 5\n  },\n  \"sample\": [\n    {\n      \"sampleType\": \"histology\",\n      \"specimen\": \"Blood sample\",\n      \"sampleDate\": \"2025-01-04\",\n      \"sampleSource\": 1\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/files/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "files", ""]
+        }
+      }
+    },
+    {
+      "name": "Update File (Reception) – Allowed if no Diagnosis",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clinicData\": {\n    \"histroy\": \"Updated fever.\",\n    \"doctor\": \"Dr. Updated\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/files/1/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "files", "1", ""]
+        }
+      }
+    },
+    {
+      "name": "Attach Diagnosis to File (by data_entry/specialist)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"diagnosis\": {\n    \"macroscopic\": \"Macroscopic detail.\",\n    \"microscopic\": \"Microscopic detail.\",\n    \"diagnosis\": \"Biopsy shows X.\",\n    \"reserve\": \"positive\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/files/1/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "files", "1", ""]
+        }
+      }
+    },
+    {
+      "name": "Reception tries to Update AFTER Diagnosis => 403",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"clinicData\": {\n    \"histroy\": \"Reception tries again.\",\n    \"doctor\": \"Dr. Another\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/files/1/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "files", "1", ""]
+        }
+      }
+    },
+    {
+      "name": "List All Diagnoses",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/diagnoses/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "diagnoses", ""]
+        }
+      }
+    },
+    {
+      "name": "Create Diagnosis (directly, optional)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"macroscopic\": \"macro details\",\n  \"microscopic\": \"micro details\",\n  \"reserve\": \"negative\",\n  \"diagnosis\": \"Some text about the diagnosis.\",\n  \"toummorType\": 5\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/diagnoses/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "diagnoses", ""]
+        }
+      }
+    },
+    {
+      "name": "Approve Diagnosis (specialist or consultant)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isApproved\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/diagnoses/5/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "diagnoses", "5", ""]
+        }
+      }
+    },
+    {
+      "name": "Retrieve Single Sample",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/samples/1/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "samples", "1", ""]
+        }
+      }
+    },
+    {
+      "name": "Update Only Sample Image",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": "/absolute/path/to/image.jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/samples/1/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "samples", "1", ""]
+        }
+      }
+    }
+  ]
+}
