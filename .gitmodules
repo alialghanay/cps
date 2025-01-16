@@ -9,3 +9,6 @@
 [submodule "cps-vqa"]
 	path = cps-vqa
 	url = https://github.com/alialghanay/cps-vqa.git
+[submodule "cps_patient"]
+	path = cps_patient
+	url = https://github.com/alialghanay/cps_patient.git
